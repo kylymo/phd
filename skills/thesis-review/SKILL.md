@@ -1,5 +1,5 @@
 ---
-name: dissertation-validation
+name: thesis-review
 description: 'Use when validating a doctoral dissertation or major research thesis before submission. Reconstruct the scientific argument, test formal and empirical support, separate contribution types, and produce evidence-linked revision findings.'
 version: 1.0.0
 author: Adapted from opponent-review principles
