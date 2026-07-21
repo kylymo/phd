@@ -10,7 +10,7 @@ metadata:
     related_skills: [claims, literature-review, redteam, logic-check, structure]
 ---
 
-# Dissertation Validation
+# Thesis Review
 
 ## Overview
 
