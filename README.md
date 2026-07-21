@@ -17,6 +17,7 @@ These skills are designed for PhD and ML research workflows: paper editing, clai
 | `redteam` | Stress-test claims, evidence, baselines, ablations, and limitations |
 | `shorten` | Trim roughly 5–15 words without losing information |
 | `structure` | Audit abstracts and introductions against role templates |
+| `literature-review` | Conduct a reproducible literature review, compare papers, synthesize themes, and identify bounded research gaps |
 | `validate-bib` | Verify BibTeX entries and report citation usage |
 
 ## Install with skills.sh
