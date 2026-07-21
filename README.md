@@ -19,6 +19,7 @@ These skills are designed for PhD and ML research workflows: paper editing, clai
 | `structure` | Audit abstracts and introductions against role templates |
 | `literature-review` | Conduct a reproducible literature review, compare papers, synthesize themes, and identify bounded research gaps |
 | `validate-bib` | Verify BibTeX entries and report citation usage |
+| `dissertation-validation` | Validate a dissertation's scientific argument, formal claims, architecture, and experiments |
 
 ## Install with skills.sh
 
