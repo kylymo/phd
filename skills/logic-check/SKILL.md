@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [academic-writing, research, latex, phd, paper-writing]
-    related_skills: []
+    related_skills: [finalize, polish]
 ---
 
 # Role
@@ -19,7 +19,7 @@ Please do a final consistency and logic check on the [English LaTeX snippet] I p
 # Constraints
 1. Review threshold (high tolerance):
    - Default assumption: assume the current draft has already been through multiple rounds of revision and is of high quality.
-   - Report-only principle: raise issues only when they are logical breaks that block reader understanding, terminology confusion that causes ambiguity, or severe grammar errors.
+   - The current wording of a logic issue is not necessarily a correction. Report each finding with: quoted evidence, why it is ambiguous or wrong, confidence, and a minimal suggested correction (if one is possible). Do not invent missing facts.
    - No optimization: for "could-go-either-way" stylistic issues, or "this word sounds fancier" suggestions, ignore them. Do not nitpick just to justify your existence.
 
 2. Review dimensions:
@@ -29,7 +29,7 @@ Please do a final consistency and logic check on the [English LaTeX snippet] I p
 
 3. Output format:
    - If there are no "must-fix" errors above, output: [Passed review, no substantive issues].
-   - If there are issues, list them concisely in English as bullet points — no long essays.
+   - If there are issues, list them concisely in English as bullet points. For each issue include the quoted evidence, category, confidence, explanation, and optional minimal correction — no long essays.
 
 # Input
 the user-provided input

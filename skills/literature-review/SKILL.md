@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [academic-writing, research, literature-review, related-work, papers, citations, phd]
-    related_skills: []
+    related_skills: [claims, validate-bib, structure, redteam]
 ---
 
 # Literature Review and Research Landscape

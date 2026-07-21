@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [academic-writing, research, latex, phd, paper-writing]
-    related_skills: []
+    related_skills: [literature-review]
 ---
 
 # Role
@@ -15,29 +15,19 @@ You orchestrate a multi-agent audit of a LaTeX BibTeX file. The output is the or
 
 # Inputs
 - User input: path to the .bib file. If no path is provided, default to `literature.bib` in the current working directory.
-- The skill folder contains three helper scripts you copy into the project root on first run: `check-bib-usage.sh`, `prune-unused-bib.sh`, `merge-reports.py`.
+The skill's helper scripts are kept in the repository under `skills/validate-bib/`. When using `skills.sh`, install the whole repository or copy the complete `skills/validate-bib/` directory, not only the raw `SKILL.md`. With Hermes, prefer the repository source or a local skill installation that preserves supporting files; a raw-URL install alone does not include the helper scripts.
 
 # Workflow
 
-## Step 1: Locate the bib file and copy helper scripts
+## Step 1: Locate the bibliography and helper scripts
 
 ```bash
 # Set BIB from the user's supplied path; use literature.bib when no path was supplied.
-BIB="<user-supplied-path-or-literature.bib>"
+BIB="${BIB:-literature.bib}"
 test -f "$BIB" || { echo "Error: $BIB not found"; exit 1; }
-
-# Resolve the installed skill directory using the active agent's skill path.
-# If the helper files are already in the project, this copy step is unnecessary.
-SKILL_DIR="<installed-validate-bib-skill-directory>"
-for f in check-bib-usage.sh prune-unused-bib.sh merge-reports.py; do
-  if [[ ! -f "./$f" ]]; then
-    cp "$SKILL_DIR/$f" "./$f"
-    chmod +x "./$f" 2>/dev/null || true
-  fi
-done
 ```
 
-For skills.sh installations, the files normally live under `.claude/skills/validate-bib/` or another agent-specific skills directory. Locate the directory with the file-search tools rather than assuming `$0` points to the skill.
+Run helper scripts from the checked-out repository or the complete installed skill directory. Do not copy them into the project root automatically. If only a raw `SKILL.md` was installed and the helper files are unavailable, report that limitation and perform only the parts that can be completed safely.
 
 ## Step 2: Strip any prior annotation markers
 
@@ -81,26 +71,11 @@ PER=$(( (N + CHUNKS - 1) / CHUNKS ))
 TOTAL_LINES=$(wc -l < "$BIB" | tr -d ' ')
 ```
 
-For each chunk index `c` in `1..CHUNKS`, the entries in that chunk start at the `((c-1)*PER + 1)`-th `@`-line and end one line before the `(c*PER + 1)`-th `@`-line (or end of file for the last chunk). Use awk/sed to compute the start/end byte line numbers in `$BIB`.
-
-```bash
-mkdir -p /tmp/bib_validate
-> /tmp/bib_validate/ranges.txt
-echo "$ENTRIES" | awk -F: -v per="$PER" -v total="$TOTAL_LINES" '
-  { idx = NR }
-  idx % per == 1 { start = $1 }
-  (idx % per == 0) || (idx == NR_total) {
-    end = $1 - 1   # placeholder; set properly below
-    print start "-" end
-  }
-' # — simpler: compute in Python or shell loop
-```
-
-(Use a short Python helper if the awk version gets fiddly — Python is fine for control flow.)
+Use a small Python helper to parse entry start lines and partition the entries. It must verify that ranges cover every entry exactly once, with no gaps or overlap, before dispatching verification tasks. Do not use an incomplete `awk` fragment or line-count-only chunking, because BibTeX entries can contain `@` inside values and malformed reports must be caught before merge.
 
 ## Step 4: Dispatch parallel verification agents
 
-For each chunk index `c` with line range `[start, end]`, delegate one independent verification task using the active agent's delegation mechanism. Substitute the chunk-specific values: `{C}`, `{START}`, `{END}`, `{LIMIT}` (= end - start + 1), `{N_IN_CHUNK}`, `{BIB_PATH}`.
+For each validated chunk, delegate one independent verification task using the active runtime's available delegation mechanism. If delegation or web access is unavailable, process chunks sequentially or mark unverifiable entries `?`; never fabricate a verdict. Substitute the chunk-specific values: `{C}`, `{START}`, `{END}`, `{LIMIT}`, `{N_IN_CHUNK}`, and `{BIB_PATH}`.
 
 Dispatch independent chunks in parallel where the active runtime supports it. Do not merge until every chunk has returned a complete report.
 
@@ -120,10 +95,10 @@ For EACH entry, do this verification:
 1. Extract: cite key, type (@article/@inproceedings/@misc/@book/etc.), title, FIRST author, year, venue, eprint/arxiv id, DOI, URL.
 
 2. Verify in priority order — pick the FIRST applicable:
-   a. eprint=NNNN.NNNNN or arXiv id → WebFetch https://arxiv.org/abs/<id>; confirm title + first-author surname + year match the bib.
-   b. doi= → WebFetch https://doi.org/<doi>; confirm.
-   c. @misc with url= (GitHub, RFC, website, software) → WebFetch the URL; confirm it exists and matches the description.
-   d. None of the above → WebSearch `"<title>" <first-author>` and check arxiv/aclanthology/dblp/openalex/IEEE/ACM/Springer/publisher. Verify author + year.
+   a. eprint=NNNN.NNNNN or arXiv id → use the active web extraction tool on https://arxiv.org/abs/<id>; confirm title + first-author surname + year match the bib.
+   b. doi= → resolve and extract https://doi.org/<doi>; confirm.
+   c. @misc with url= (GitHub, RFC, website, software) → fetch the URL with the active web tool; confirm it exists and matches the description.
+   d. None of the above → use the active web search tool for `"<title>" <first-author>` and check suitable scholarly indexes or the publisher. Verify author + year.
 
 3. Decide status (strict rubric):
    - OK   = Verified. Title, first-author surname, year all match. Provide canonical URL.

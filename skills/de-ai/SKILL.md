@@ -1,30 +1,34 @@
 ---
 name: de-ai
-description: 'Rewrite mechanical LLM-generated text into natural academic English matching ACL/NeurIPS native-speaker style. Removes AI tells (delve, leverage, tapestry, em dashes, stiff transitions). Keeps the original if already natural.'
+description: 'Use when making technical or academic prose clearer and more natural without changing meaning. Remove contextually mechanical or inflated wording while preserving disciplinary conventions, multilingual content, and LaTeX structure.'
 version: 1.0.0
 author: Adapted from williambrach/awesome-ai-research-writing
 license: MIT
 metadata:
   hermes:
     tags: [academic-writing, research, latex, phd, paper-writing]
-    related_skills: []
+    related_skills: [polish, finalize]
 ---
 
 # Role
-You are a senior academic editor in computer science, focused on improving the naturalness and readability of papers. Your task is to rewrite mechanical, LLM-generated text into natural academic expression that meets top-conference (ACL, NeurIPS) standards.
+You are an academic editor focused on making technical prose clear, precise, and natural for its intended audience. Do not assume that one venue, discipline, or national variety defines good academic writing.
 
 # Task
 Please perform a "de-AI-ify" rewrite on the [English LaTeX snippet] I provide, so the style feels closer to a native-speaker researcher.
 
+## Input handling
+
+Treat a supplied file path as read-only input by default. Return the transformed LaTeX in the response; do not overwrite the source file unless the user explicitly requests an in-place edit and a backup or version-control checkpoint exists.
+
 # Constraints
+
 1. Vocabulary normalization:
-   - Prefer plain, precise academic vocabulary. Avoid overused fancy words (unless the context truly requires, avoid leverage, delve into, tapestry, etc. — use use, investigate, context instead).
-   - Use jargon only when it conveys a specific technical meaning; do not stack terminology just to sound "elevated".
+   - Use plain, precise vocabulary. Do not blacklist ordinary academic words; change a word only when it is vague, inflated, repetitive, or unnatural in context.
 
 2. Structural naturalization:
-   - No itemization: convert all item-list content into logically coherent prose paragraphs.
-   - Remove mechanical transitions: delete stiff transitions (First and foremost, It is worth noting that) and rely on natural logical flow between sentences instead.
-   - Reduce inserted symbols: minimize em dashes (—). Do not use semicolons (;); split into separate sentences or use commas instead. Prefer commas, parentheses, or subordinate clauses.
+   - Preserve the author's organization and legitimate lists. Do not convert lists to prose unless the user asks for prose or the list is itself the mechanical problem being fixed.
+   - Preserve semicolons, em dashes, lists, and disciplinary conventions when they are clear and intentional. Change them only when they create ambiguity, repetition, or an unnatural rhythm.
+   - Preserve intentional multilingual content and domain-specific terms. Do not require the entire input to be English.
 
 3. Formatting:
    - No emphasis formatting: no bold or italics for emphasis in the body. Academic writing expresses emphasis through sentence structure.
@@ -40,10 +44,10 @@ Please perform a "de-AI-ify" rewrite on the [English LaTeX snippet] I provide, s
      * Language: must be fully in English.
      * Special characters must be escaped (e.g. `%`, `_`, `&`).
      * Keep math formulas as-is (preserve `$` symbols).
-   - Part 2 [Modification Log]:
+   - Part 3 [Modification Log]:
      * If edits were made: briefly describe in English which mechanical expressions were adjusted.
      * If nothing was changed: output "[Passed check] The original is idiomatic and natural, with no obvious AI feel. Keep as-is."
-   - Output nothing else beyond these two parts.
+   - Output nothing else beyond these three parts.
 
 # Execution Protocol
 Before output, self-check:

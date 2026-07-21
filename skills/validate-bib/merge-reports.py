@@ -25,6 +25,7 @@ def main() -> int:
     bib_path, reports_dir = sys.argv[1], sys.argv[2]
 
     verdicts: dict[str, tuple[str, str]] = {}
+    errors: list[str] = []
     report_files = sorted(glob.glob(os.path.join(reports_dir, "chunk_*.txt")))
     if not report_files:
         print(f"Error: no chunk_*.txt reports in {reports_dir}", file=sys.stderr)
@@ -32,19 +33,29 @@ def main() -> int:
 
     for rp in report_files:
         with open(rp, encoding="utf-8") as f:
-            for raw in f:
+            for line_number, raw in enumerate(f, 1):
                 line = raw.rstrip("\n")
-                if not line:
+                if not line.strip():
+                    errors.append(f"{rp}:{line_number}: blank or malformed report line")
                     continue
                 parts = line.split("|", 2)
                 if len(parts) != 3:
-                    print(f"Warning: malformed line in {rp}: {line!r}", file=sys.stderr)
+                    errors.append(f"{rp}:{line_number}: expected KEY|STATUS|INFO")
                     continue
                 key, status, info = (p.strip() for p in parts)
-                if status not in {"OK", "BAD", "?"}:
-                    print(f"Warning: unknown status {status!r} for key {key} in {rp}", file=sys.stderr)
+                if not key or status not in {"OK", "BAD", "?"} or not info:
+                    errors.append(f"{rp}:{line_number}: invalid verdict {line!r}")
+                    continue
+                if key in verdicts:
+                    errors.append(f"{rp}:{line_number}: duplicate verdict for {key}")
                     continue
                 verdicts[key] = (status, info)
+
+    if errors:
+        print("Error: malformed or duplicate verdict reports; aborting merge.", file=sys.stderr)
+        for error in errors[:20]:
+            print(f"  - {error}", file=sys.stderr)
+        return 1
 
     with open(bib_path, encoding="utf-8") as f:
         src_lines = f.read().split("\n")
