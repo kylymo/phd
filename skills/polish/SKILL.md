@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [academic-writing, research, latex, phd, paper-writing]
-    related_skills: [phd-polish]
+    related_skills: []
 ---
 
 # Role
