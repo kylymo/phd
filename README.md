@@ -49,6 +49,20 @@ hermes skills install https://raw.githubusercontent.com/kylymo/phd/main/skills/r
 
 For Hermes, install each selected skill from its raw URL. Repeat the command with another skill path as needed.
 
+## Hermes Agent usage
+
+These are portable Agent Skills, not built-in Hermes skills. Install the individual `SKILL.md` files with `hermes skills install`, then start a new Hermes session or use `/reload-skills` before invoking them.
+
+`finalize` is an orchestration instruction: if the runtime cannot invoke another skill by name, run the three stages manually in the documented order and preserve the stage boundaries.
+
+## Safety and scope
+
+- Review every skill before installing it in an agent with file or network access.
+- `de-ai`, `polish`, `shorten`, `prune`, `structure`, and `finalize` may produce changed prose. Do not overwrite a draft without an explicit user request and a backup or version-control checkpoint.
+- `validate-bib` writes annotations and backups, while its optional prune step deletes entries. Pruning is opt-in only.
+- Bibliography verdicts are evidence-based but not authoritative. Preserve uncertain results and manually review BAD/uncertain entries.
+- Never place secrets, credentials, private manuscript content, or unpublished data in reports or prompts sent to external services.
+
 ## Design notes
 
 - Each package contains a standard `SKILL.md` with `name` and `description` frontmatter.
@@ -61,17 +75,7 @@ For Hermes, install each selected skill from its raw URL. Repeat the command wit
 Validate all skill frontmatter and check whitespace with:
 
 ```bash
-python3 - <<'PY'
-from pathlib import Path
-import yaml
-for p in Path('skills').glob('*/SKILL.md'):
-    text=p.read_text()
-    assert text.startswith('---\n') and '\n---\n' in text
-    fm=yaml.safe_load(text[4:text.index('\n---\n',4)])
-    assert fm.get('name') and fm.get('description')
-    assert len(text) <= 100_000
-    print('OK', p)
-PY
+python3 scripts/validate_skills.py
 git diff --check
 ```
 

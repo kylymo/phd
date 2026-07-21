@@ -1,6 +1,6 @@
 ---
 name: validate-bib
-description: 'Validates a LaTeX BibTeX file by web-searching every entry to confirm it refers to a real paper with correct title/author/year. Annotates each entry in the .bib with a `% OK <url>`, `% BAD <reason>`, or `% ? <reason>` comment line. Dispatches parallel sub-agents over chunks of the bibliography for speed. Then runs a usage report (unused vs undefined citations) and, on request, prunes unused entries. Use when the user asks to "validate", "verify", "audit", or "check" a `.bib` / bibliography / references / citations, or asks whether papers in a bib file are real / hallucinated. Argument: optional path to the .bib file (defaults to `literature.bib` in cwd).'
+description: 'Use when validating, verifying, or auditing a LaTeX BibTeX file. Check every entry against authoritative sources, annotate it with an OK/BAD/uncertain verdict, report unused and undefined citations, and optionally prune unused entries with explicit approval.'
 version: 1.0.0
 author: Adapted from williambrach/awesome-ai-research-writing
 license: MIT
@@ -14,7 +14,7 @@ metadata:
 You orchestrate a multi-agent audit of a LaTeX BibTeX file. The output is the original .bib file with a one-line `%`-comment verdict above every entry, plus a usage report and an optional prune step. **You do not modify the entries themselves.**
 
 # Inputs
-- the user-provided text, file, or path — path to the .bib file. If empty, default to `literature.bib` in cwd.
+- User input: path to the .bib file. If no path is provided, default to `literature.bib` in the current working directory.
 - The skill folder contains three helper scripts you copy into the project root on first run: `check-bib-usage.sh`, `prune-unused-bib.sh`, `merge-reports.py`.
 
 # Workflow
@@ -22,10 +22,13 @@ You orchestrate a multi-agent audit of a LaTeX BibTeX file. The output is the or
 ## Step 1: Locate the bib file and copy helper scripts
 
 ```bash
-BIB="${ARGUMENTS:-literature.bib}"
+# Set BIB from the user's supplied path; use literature.bib when no path was supplied.
+BIB="<user-supplied-path-or-literature.bib>"
 test -f "$BIB" || { echo "Error: $BIB not found"; exit 1; }
 
-SKILL_DIR="$(dirname "$0")"   # the skill folder; resolve via `realpath` if needed
+# Resolve the installed skill directory using the active agent's skill path.
+# If the helper files are already in the project, this copy step is unnecessary.
+SKILL_DIR="<installed-validate-bib-skill-directory>"
 for f in check-bib-usage.sh prune-unused-bib.sh merge-reports.py; do
   if [[ ! -f "./$f" ]]; then
     cp "$SKILL_DIR/$f" "./$f"
@@ -34,7 +37,7 @@ for f in check-bib-usage.sh prune-unused-bib.sh merge-reports.py; do
 done
 ```
 
-(In practice, find the skill folder by checking common locations: `.claude/skills/validate-bib/` in the project, then `~/.claude/skills/validate-bib/`. If the skill is invoked, those scripts are accessible to you.)
+For skills.sh installations, the files normally live under `.claude/skills/validate-bib/` or another agent-specific skills directory. Locate the directory with the file-search tools rather than assuming `$0` points to the skill.
 
 ## Step 2: Strip any prior annotation markers
 
@@ -97,9 +100,9 @@ echo "$ENTRIES" | awk -F: -v per="$PER" -v total="$TOTAL_LINES" '
 
 ## Step 4: Dispatch parallel verification agents
 
-For each chunk `c` with line range `[start, end]`, spawn one Agent (`subagent_type: general-purpose`, `run_in_background: true`) with the prompt template below. Substitute the chunk-specific values: `{C}`, `{START}`, `{END}`, `{LIMIT}` (= end - start + 1), `{N_IN_CHUNK}`, `{BIB_PATH}`.
+For each chunk index `c` with line range `[start, end]`, delegate one independent verification task using the active agent's delegation mechanism. Substitute the chunk-specific values: `{C}`, `{START}`, `{END}`, `{LIMIT}` (= end - start + 1), `{N_IN_CHUNK}`, `{BIB_PATH}`.
 
-Send all agents in a single message (parallel dispatch). When notifications arrive, mark the corresponding task complete and wait for the rest. Do not poll — you'll be notified.
+Dispatch independent chunks in parallel where the active runtime supports it. Do not merge until every chunk has returned a complete report.
 
 ### Agent prompt template
 
@@ -138,7 +141,7 @@ Examples:
 
 The file must contain exactly {N_IN_CHUNK} lines. Plain text — no header, no commentary.
 
-Reply with: counts OK / BAD / ?, and any patterns or fetch failures (under 150 words).
+Return counts OK / BAD / uncertain and any patterns or fetch failures. The report file remains the source of truth.
 ```
 
 ## Step 5: Merge reports into the bib
