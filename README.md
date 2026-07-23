@@ -20,7 +20,7 @@ These skills are designed for PhD and ML research workflows: paper editing, clai
 | `structure` | Audit abstracts and introductions against role templates |
 | `literature-review` | Conduct a reproducible literature review, compare papers, synthesize themes, and identify bounded research gaps |
 | `validate-bib` | Verify BibTeX entries and report citation usage |
-| `thesis-review` | Validate a thesis's scientific argument, formal claims, architecture, and experiments |
+| `thesis-review` | Validate a thesis's scientific argument, formal claims, architecture, experiments, and reviewer-driven revision plan |
 
 ## Install with skills.sh
 
@@ -73,6 +73,7 @@ These are portable Agent Skills, not built-in Hermes skills. Install the individ
 - No upstream submodules or third-party skill code is bundled.
 - The original upstream repositories remain the source inspiration; this repository is an adaptation, not a claim of authorship.
 - `deslop` is adapted from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), © Peter Yang, and is distributed under the upstream MIT License. Its evaluation checklist is included at `skills/deslop/eval.md`.
+- `thesis-review` includes a reusable reviewer-response matrix template at `skills/thesis-review/templates/reviewer-response-matrix.md`.
 
 ## Verification
 
