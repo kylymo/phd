@@ -10,6 +10,7 @@ These skills are designed for PhD and ML research workflows: paper editing, clai
 |---|---|
 | `claims` | Compress results into defensible claims and a paper narrative |
 | `de-ai` | Make mechanical academic English sound natural while preserving LaTeX |
+| `deslop` | Remove AI-writing patterns while preserving the writer's voice, or detect them without rewriting |
 | `finalize` | Run logic check, polish, and de-AI as a staged pipeline |
 | `logic-check` | Find only fatal logic, terminology, and severe grammar issues |
 | `polish` | Deep-polish an English LaTeX paragraph |
@@ -70,7 +71,8 @@ These are portable Agent Skills, not built-in Hermes skills. Install the individ
 - Each package contains a standard `SKILL.md` with `name` and `description` frontmatter.
 - Supporting scripts are kept inside `skills/validate-bib/`.
 - No upstream submodules or third-party skill code is bundled.
-- The original upstream repository remains the source inspiration; this repository is an adaptation, not a claim of authorship.
+- The original upstream repositories remain the source inspiration; this repository is an adaptation, not a claim of authorship.
+- `deslop` is adapted from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), © Peter Yang, and is distributed under the upstream MIT License. Its evaluation checklist is included at `skills/deslop/eval.md`.
 
 ## Verification
 
