@@ -20,9 +20,43 @@ This is a validation skill, not a prose-polishing or thesis-rewriting skill. Rep
 
 ## When to Use
 
-Use when reviewing a complete dissertation, a thesis chapter set, a defense draft, or a major-revision response.
+Use when reviewing a complete dissertation, a thesis chapter set, a defense draft, a major-revision response, or opponent feedback that must be converted into an evidence-linked revision program.
 
 Do not use as the only review for a narrow grammar pass, bibliography-only validation, or a domain-specific proof audit. Combine it with `redteam` for experimental threats, `logic-check` for local contradictions, and `claims` for claim compression.
+
+## Opponent Feedback to Revision Program
+
+When supplied with opponent, committee, or reviewer feedback, first extract the reusable scientific concerns instead of copying the reviewer's wording into a long checklist. Group overlapping comments under the claim or inference they threaten, then classify each item:
+
+- **P0 — assessability risk:** the reader cannot reconstruct the problem, contribution, methodology, semantic boundary, or evidence for a central claim;
+- **P1 — defensibility risk:** the argument is reconstructable but novelty, formal scope, architecture, related work, controls, or interpretation remains weak;
+- **P2 — presentation/reproducibility risk:** terminology, figures, tables, artifacts, overflow, stale files, or documentation obstruct verification without changing the core method.
+
+For every extracted concern, produce a revision item with these fields:
+
+| Field | Required content |
+|---|---|
+| Reviewer concern | Short neutral abstraction, not a copied rhetorical complaint |
+| Evidence/location | Page, section, figure, table, quote, or missing artifact |
+| Threatened claim | The exact scientific, formal, architectural, empirical, or presentation claim at risk |
+| Revision action | The smallest concrete text, analysis, experiment, artifact, or restructuring change |
+| Acceptance criterion | A checkable condition showing the concern is addressed |
+| Validation | Build, formal check, control, rerun, expert protocol, audit, or visual inspection |
+| Status | Planned, in progress, blocked, complete, or rejected with reason |
+
+Separate **clarification** from **new evidence**. A definition, scope boundary, table, or argument restructure may resolve a clarification; do not promise a new experiment unless the feedback identifies a claim that the current evidence cannot support. If new evidence is infeasible, narrow or qualify the claim and record the limitation.
+
+Build the response matrix in dependency order:
+
+1. problem, gap, research questions/hypotheses, and contribution;
+2. methodology, assumptions, semantic scope, and threat model;
+3. formal model, architecture, related work, and novelty boundary;
+4. evaluation design, controls, metrics, human involvement, and artifacts;
+5. conclusions, limitations, terminology, figures, tables, and formatting.
+
+Do not begin with prose polishing or cosmetic cleanup when a P0 link is missing. A revision program is complete only when every substantive comment maps to a matrix item, every central RQ maps to a method and criterion, and each item has a concrete acceptance test.
+
+Use the repository template at `skills/thesis-review/templates/reviewer-response-matrix.md` when a response table or tracked revision plan is requested. Adapt its rows to the supplied thesis; do not fill unknown locations, results, or statuses by inference.
 
 ## Operating Rules
 
