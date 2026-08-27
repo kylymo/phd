@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [dissertation, thesis, academic-review, research-methodology, validation]
-    related_skills: [claims, literature-review, redteam, logic-check, structure]
+    related_skills: [claims, literature-review, redteam, logic-check, structure, defense-presentation]
 ---
 
 # Thesis Review
@@ -22,7 +22,7 @@ This is a validation skill, not a prose-polishing or thesis-rewriting skill. Rep
 
 Use when reviewing a complete dissertation, a thesis chapter set, a defense draft, a major-revision response, or opponent feedback that must be converted into an evidence-linked revision program.
 
-Do not use as the only review for a narrow grammar pass, bibliography-only validation, or a domain-specific proof audit. Combine it with `redteam` for experimental threats, `logic-check` for local contradictions, and `claims` for claim compression.
+Do not use as the only review for a narrow grammar pass, bibliography-only validation, or a domain-specific proof audit. Combine it with `redteam` for experimental threats, `logic-check` for local contradictions, `claims` for claim compression, and `defense-presentation` when the deliverable is a viva deck rather than a manuscript revision.
 
 ## Opponent Feedback to Revision Program
 

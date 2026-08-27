@@ -2,7 +2,7 @@
 
 Portable academic research-writing skills adapted from [awesome-ai-research-writing](https://github.com/williambrach/awesome-ai-research-writing) for Hermes Agent and the open Agent Skills ecosystem.
 
-These skills are designed for PhD and ML research workflows: paper editing, claim compression, structure audits, red-team review, bibliography validation, and LaTeX finalization. They are deliberately user-invoked where editing could change a draft.
+These skills are designed for PhD and ML research workflows: paper editing, claim compression, structure audits, red-team review, bibliography validation, LaTeX finalization, and defense-talk structure. They are deliberately user-invoked where editing could change a draft.
 
 ## Skills
 
@@ -21,6 +21,7 @@ These skills are designed for PhD and ML research workflows: paper editing, clai
 | `literature-review` | Conduct a reproducible literature review, compare papers, synthesize themes, and identify bounded research gaps |
 | `validate-bib` | Verify BibTeX entries and report citation usage |
 | `thesis-review` | Validate a thesis's scientific argument, formal claims, architecture, experiments, and reviewer-driven revision plan |
+| `defense-presentation` | Design or audit a thesis defense deck as a claim machine: spoken spine, thesis-to-evidence map, backup, and Q&A cards |
 
 ## Install with skills.sh
 
@@ -62,6 +63,7 @@ These are portable Agent Skills, not built-in Hermes skills. Install the individ
 
 - Review every skill before installing it in an agent with file or network access.
 - `de-ai`, `polish`, `shorten`, `prune`, `structure`, and `finalize` may produce changed prose. Do not overwrite a draft without an explicit user request and a backup or version-control checkpoint.
+- `defense-presentation` may propose a slide spine or deck rewrite. Treat sources as read-only unless the user explicitly requests an in-place edit.
 - `validate-bib` writes annotations and backups, while its optional prune step deletes entries. Pruning is opt-in only.
 - Bibliography verdicts are evidence-based but not authoritative. Preserve uncertain results and manually review BAD/uncertain entries.
 - Never place secrets, credentials, private manuscript content, or unpublished data in reports or prompts sent to external services.
@@ -74,6 +76,7 @@ These are portable Agent Skills, not built-in Hermes skills. Install the individ
 - The original upstream repositories remain the source inspiration; this repository is an adaptation, not a claim of authorship.
 - `deslop` is adapted from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), © Peter Yang, and is distributed under the upstream MIT License. Its evaluation checklist is included at `skills/deslop/eval.md`.
 - `thesis-review` includes a reusable reviewer-response matrix template at `skills/thesis-review/templates/reviewer-response-matrix.md`.
+- `defense-presentation` includes a reusable spoken-spine template at `skills/defense-presentation/templates/spoken-spine.md`. Do not overwrite a deck without an explicit request.
 
 ## Verification
 
